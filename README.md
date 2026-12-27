@@ -1,15 +1,50 @@
-# OpenWASD Website (React + TypeScript + Vite)
+# OpenWASD Website
 
-Marketing and interactive showcase site for **OpenWASD**, configured for static deployment on **Cloudflare Workers (Static Assets)** or **Cloudflare Pages**.
+**Live Site:** https://www.openwasd.com  
+**Organization:** https://github.com/OpenWASD  
+**Desktop App Repo:** https://github.com/OpenWASD/openwasd
+
+Official marketing and showcase website for **OpenWASD** — the free, open-source, cross-platform universal controller converter. Built with **React**, **TypeScript**, and **Vite**, deployed as static assets on **Cloudflare Workers**.
+
+---
+
+## Repository Structure
+
+```text
+website/
+├── public/
+│   ├── _headers              # Security & caching response headers
+│   └── favicon.svg           # Site favicon
+├── src/
+│   ├── App.tsx               # Page layout & section composition
+│   ├── main.tsx              # React entrypoint
+│   ├── index.css             # Global design tokens & styles
+│   ├── assets/               # Hero & showcase imagery
+│   ├── components/           # Header, Hero, ControllersBand, InteractiveLab, Features, Outputs, Platforms, Presets, FAQ/CTA
+│   └── data/                 # Controller presets, response curves, and site content data
+├── index.html                # Document shell & SEO metadata
+├── vite.config.ts            # Vite bundler config
+└── wrangler.jsonc            # Cloudflare Workers Static Assets config (`./dist`)
+```
+
+---
 
 ## Local Development
 
+Prerequisites: **Node.js 20+** and **npm**.
+
 ```bash
+git clone https://github.com/OpenWASD/website.git
+cd website
 npm install
 npm run dev
 ```
 
-## Production Build & Checks
+---
+
+## Verification & Production Build
+
+Run all checks locally before opening a Pull Request:
 
 ```bash
 npm run lint
@@ -18,12 +53,30 @@ npm run build
 npm run preview
 ```
 
-## Deploy to Cloudflare Workers (Workers Builds)
+---
 
-1. Connect the `OpenWASD/website` GitHub repository in **Cloudflare Dashboard → Workers & Pages → Create → Workers → Connect to Git**.
-2. Configure **Build settings**:
+## Deployment (Cloudflare Workers Builds)
+
+This repository is deployed directly to `https://www.openwasd.com` using **Cloudflare Workers Static Assets**:
+
+1. Connect **`OpenWASD/website`** in **Cloudflare Dashboard → Workers & Pages → Create → Workers → Connect to Git**.
+2. Use the following build settings:
    - **Root directory:** `/`
    - **Build command:** `npm run build`
    - **Deploy command:** `npx wrangler deploy`
 
-`wrangler.jsonc` configures Cloudflare Workers Static Assets (`./dist` with SPA fallback), and `public/_headers` is automatically copied into `dist/`.
+`wrangler.jsonc` serves `./dist` with SPA fallback routing, and `public/_headers` is copied into `./dist` automatically on build.
+
+---
+
+## Contributing
+
+1. Branch off `main` (`git checkout -b feat/your-change`).
+2. Run `npm run lint && npm run typecheck && npm run build`.
+3. Open a Pull Request into `main` for review and **Squash and merge**.
+
+---
+
+## License
+
+[MIT](LICENSE) — 100% free and open-source forever.
