@@ -99,7 +99,7 @@ export function App() {
       <Header versionTag={release.tagName} activePage={page} onNavigate={handleNavigate} />
       <main id="top">
         {page === 'about' ? (
-          <AboutPage />
+          <AboutPage onNavigate={handleNavigate} />
         ) : (
           <>
             <Hero />

@@ -1,9 +1,17 @@
+import type { MouseEvent } from 'react';
+import type { PageRoute } from './Header';
 import { OpenSourceComparison } from './OpenSourceComparison';
+
+interface AboutPageProps {
+  onNavigate: (target: PageRoute, hash?: string) => void;
+}
 
 const ABOUT_STEPS = [
   {
     num: '01',
     title: 'Download',
+    href: '/#download',
+    hash: '#download',
     icon: (
       <svg
         width="34"
@@ -88,7 +96,13 @@ const ABOUT_STEPS = [
   },
 ] as const;
 
-export function AboutPage() {
+export function AboutPage({ onNavigate }: AboutPageProps) {
+  const handleDownloadStepClick = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate('home', hash);
+  };
+
   return (
     <>
       <section className="section about-hero" id="about-top">
@@ -115,19 +129,41 @@ export function AboutPage() {
           </div>
 
           <div className="about-steps-grid">
-            {ABOUT_STEPS.map((step) => (
-              <div key={step.num} className="about-step-card" id={`about-step-${step.num}`}>
-                <span className="about-step-num" aria-hidden="true">
-                  {step.num}
-                </span>
-                <h3 className="about-step-title">{step.title}</h3>
-                <div className="about-step-icon">{step.icon}</div>
-              </div>
-            ))}
+            {ABOUT_STEPS.map((step) => {
+              const content = (
+                <>
+                  <span className="about-step-num" aria-hidden="true">
+                    {step.num}
+                  </span>
+                  <h3 className="about-step-title">{step.title}</h3>
+                  <div className="about-step-icon">{step.icon}</div>
+                </>
+              );
+
+              if ('href' in step) {
+                return (
+                  <a
+                    key={step.num}
+                    href={step.href}
+                    className="about-step-card about-step-card--link"
+                    id={`about-step-${step.num}`}
+                    onClick={(e) => handleDownloadStepClick(e, step.hash)}
+                  >
+                    {content}
+                  </a>
+                );
+              }
+
+              return (
+                <div key={step.num} className="about-step-card" id={`about-step-${step.num}`}>
+                  {content}
+                </div>
+              );
+            })}
           </div>
 
           <p className="about-tagline">
-            No subscriptions, no pesky trials, it&apos;s that simple
+            No subscriptions, no pesky trials, it&apos;s that simple!
           </p>
         </div>
       </section>
