@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers Static Assets configuration for OpenWASD
+  // Workers Builds automatically matches the connected Worker name via WRANGLER_CI_OVERRIDE_NAME.
+  "name": "openwasd",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
