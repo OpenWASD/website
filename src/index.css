@@ -921,7 +921,13 @@ kbd {
 
 .ctrl-hotspot {
   cursor: pointer;
+  outline: none;
   transition: transform 140ms ease, filter 140ms ease;
+}
+
+.ctrl-hotspot:focus-visible .btn-shape {
+  stroke: var(--orange);
+  stroke-width: 2.5;
 }
 
 .ctrl-hotspot .btn-shape {
@@ -944,6 +950,11 @@ kbd {
   fill: #ffffff;
 }
 
+.ctrl-hotspot.is-selected .ctrl-detail,
+.ctrl-hotspot.is-firing .ctrl-detail {
+  stroke: rgba(255, 255, 255, 0.72);
+}
+
 .ctrl-hotspot.is-firing .btn-shape {
   fill: var(--ink-primary);
   stroke: var(--orange);
@@ -952,6 +963,19 @@ kbd {
 
 .ctrl-hotspot.is-firing .btn-label {
   fill: #ffffff;
+}
+
+.ctrl-callout {
+  pointer-events: none;
+}
+
+.ctrl-callout-text {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--ink-muted);
+  opacity: 0.85;
 }
 
 .btn-label {

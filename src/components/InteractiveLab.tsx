@@ -328,196 +328,310 @@ export function InteractiveLab({
             <div className="mapper-canvas-pane">
               <svg
                 className="controller-svg"
-                viewBox="0 0 600 370"
+                viewBox="0 0 620 380"
                 role="img"
                 aria-label="Interactive OpenWASD controller remapping diagram"
               >
                 <defs>
                   <linearGradient id="shellGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stopColor="#FFFFFF" />
-                    <stop offset="100%" stopColor="#EAEAE6" />
+                    <stop offset="65%" stopColor="#F5F5F2" />
+                    <stop offset="100%" stopColor="#E7E7E2" />
+                  </linearGradient>
+                  <linearGradient id="triggerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#D6D8D2" />
+                    <stop offset="55%" stopColor="#C8CAC4" />
+                    <stop offset="100%" stopColor="#B8BAB3" />
+                  </linearGradient>
+                  <linearGradient id="bumperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#F7F7F4" />
+                    <stop offset="100%" stopColor="#E6E7E2" />
+                  </linearGradient>
+                  <linearGradient id="gripPadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#E9EAE5" />
+                    <stop offset="100%" stopColor="#DCDDD7" />
                   </linearGradient>
                   <filter id="softDrop" x="-10%" y="-10%" width="120%" height="125%">
                     <feDropShadow
                       dx="0"
                       dy="10"
-                      stdDeviation="10"
+                      stdDeviation="9"
                       floodColor="#17181C"
-                      floodOpacity="0.08"
+                      floodOpacity="0.09"
                     />
                   </filter>
                 </defs>
 
+                {/* Subtle hardware schematic callouts emphasizing rear analog triggers vs front bumpers */}
+                <g className="ctrl-callout" aria-hidden="true">
+                  <path d="M98 48 H118" fill="none" stroke="#C5C7C0" strokeWidth="1" strokeDasharray="2 2" />
+                  <circle cx="118" cy="48" r="2" fill="#B2B5AE" />
+                  <text className="ctrl-callout-text" x="92" y="45" textAnchor="end">
+                    ANALOG
+                  </text>
+                  <text className="ctrl-callout-text" x="92" y="55" textAnchor="end">
+                    TRIGGER
+                  </text>
+
+                  <path d="M522 48 H502" fill="none" stroke="#C5C7C0" strokeWidth="1" strokeDasharray="2 2" />
+                  <circle cx="502" cy="48" r="2" fill="#B2B5AE" />
+                  <text className="ctrl-callout-text" x="528" y="45" textAnchor="start">
+                    ANALOG
+                  </text>
+                  <text className="ctrl-callout-text" x="528" y="55" textAnchor="start">
+                    TRIGGER
+                  </text>
+                </g>
+
+                {/* Rear Analog Triggers (LT / RT) — sculpted and physically seated behind LB / RB */}
                 <g {...hotspotProps('LeftTrigger', 'Left Trigger')}>
-                  <rect
+                  <path
                     className="btn-shape"
-                    x="115"
-                    y="16"
-                    width="84"
-                    height="30"
-                    rx="10"
-                    fill="#E3E3DE"
-                    stroke="#B6B8B2"
-                    strokeWidth="1.5"
+                    d="M120 88
+                       L125 36
+                       C127 25 137 19 150 19
+                       L176 19
+                       C189 19 198 25 201 36
+                       L207 88
+                       Z"
+                    fill="url(#triggerGrad)"
+                    stroke="#9EA19B"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
                   />
-                  <text className="btn-label" x="157" y="31">
+                  {/* Tactile trigger grip ridges */}
+                  <line
+                    className="ctrl-detail"
+                    x1="145"
+                    y1="28"
+                    x2="181"
+                    y2="28"
+                    stroke="#989B95"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    opacity="0.65"
+                  />
+                  <line
+                    className="ctrl-detail"
+                    x1="149"
+                    y1="33"
+                    x2="177"
+                    y2="33"
+                    stroke="#989B95"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    opacity="0.45"
+                  />
+                  <text className="btn-label" x="163" y="51">
                     LT
                   </text>
                 </g>
 
                 <g {...hotspotProps('RightTrigger', 'Right Trigger')}>
-                  <rect
+                  <path
                     className="btn-shape"
-                    x="401"
-                    y="16"
-                    width="84"
-                    height="30"
-                    rx="10"
-                    fill="#E3E3DE"
-                    stroke="#B6B8B2"
-                    strokeWidth="1.5"
+                    d="M413 88
+                       L419 36
+                       C422 25 431 19 444 19
+                       L470 19
+                       C483 19 493 25 495 36
+                       L500 88
+                       Z"
+                    fill="url(#triggerGrad)"
+                    stroke="#9EA19B"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
                   />
-                  <text className="btn-label" x="443" y="31">
+                  <line
+                    className="ctrl-detail"
+                    x1="439"
+                    y1="28"
+                    x2="475"
+                    y2="28"
+                    stroke="#989B95"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    opacity="0.65"
+                  />
+                  <line
+                    className="ctrl-detail"
+                    x1="443"
+                    y1="33"
+                    x2="471"
+                    y2="33"
+                    stroke="#989B95"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    opacity="0.45"
+                  />
+                  <text className="btn-label" x="457" y="51">
                     RT
                   </text>
                 </g>
 
+                {/* Contoured Shoulder Bumpers (LB / RB) — flush against top shoulders of shell */}
                 <g {...hotspotProps('LeftBumper', 'Left Bumper')}>
-                  <rect
+                  <path
                     className="btn-shape"
-                    x="106"
-                    y="54"
-                    width="102"
-                    height="28"
-                    rx="12"
-                    fill="#F4F4F1"
-                    stroke="#C8C9C3"
-                    strokeWidth="1.5"
+                    d="M95 124
+                       C99 95 113 76 138 71
+                       C163 66 196 67 216 71
+                       C224 73 228 79 228 89
+                       L226 106
+                       L95 124
+                       Z"
+                    fill="url(#bumperGrad)"
+                    stroke="#B2B5AE"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
                   />
-                  <text className="btn-label" x="157" y="68">
+                  <text className="btn-label" x="164" y="83">
                     LB
                   </text>
                 </g>
 
                 <g {...hotspotProps('RightBumper', 'Right Bumper')}>
-                  <rect
+                  <path
                     className="btn-shape"
-                    x="392"
-                    y="54"
-                    width="102"
-                    height="28"
-                    rx="12"
-                    fill="#F4F4F1"
-                    stroke="#C8C9C3"
-                    strokeWidth="1.5"
+                    d="M525 124
+                       C521 95 507 76 482 71
+                       C457 66 424 67 404 71
+                       C396 73 392 79 392 89
+                       L394 106
+                       L525 124
+                       Z"
+                    fill="url(#bumperGrad)"
+                    stroke="#B2B5AE"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
                   />
-                  <text className="btn-label" x="443" y="68">
+                  <text className="btn-label" x="456" y="83">
                     RB
                   </text>
                 </g>
 
+                {/* Main Ergonomic Controller Body */}
                 <path
-                  d="M155 82
-                     C110 82 78 112 66 164
-                     L45 268
-                     C38 308 64 338 96 338
-                     C126 338 145 314 166 276
-                     C178 256 196 248 220 248
-                     L380 248
-                     C404 248 422 256 434 276
-                     C455 314 474 338 504 338
-                     C536 338 562 308 555 268
-                     L534 164
-                     C522 112 490 82 445 82
+                  d="M224 94
+                     C186 92 146 95 118 109
+                     C95 121 82 142 74 172
+                     L51 272
+                     C44 312 69 343 102 344
+                     C133 345 153 320 174 281
+                     C186 260 204 252 228 252
+                     L392 252
+                     C416 252 434 260 446 281
+                     C467 320 487 345 518 344
+                     C551 343 576 312 569 272
+                     L546 172
+                     C538 142 525 121 502 109
+                     C474 95 434 92 396 94
+                     C366 96 340 97 310 97
+                     C280 97 254 96 224 94
                      Z"
                   fill="url(#shellGrad)"
-                  stroke="#C8C9C3"
+                  stroke="#C4C6BF"
                   strokeWidth="2"
                   filter="url(#softDrop)"
                 />
 
+                {/* Side grip texture panels */}
                 <path
-                  d="M98 182 C82 224 72 268 74 304"
-                  fill="none"
-                  stroke="#DCDCD7"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
+                  d="M78 196 C94 206 102 228 96 258 C91 284 78 308 66 322 C54 310 50 292 54 271 L71 198 Z"
+                  fill="url(#gripPadGrad)"
+                  stroke="#D4D5CF"
+                  strokeWidth="1"
+                  opacity="0.78"
                 />
                 <path
-                  d="M502 182 C518 224 528 268 526 304"
-                  fill="none"
-                  stroke="#DCDCD7"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
+                  d="M542 196 C526 206 518 228 524 258 C529 284 542 308 554 322 C566 310 570 292 566 271 L549 198 Z"
+                  fill="url(#gripPadGrad)"
+                  stroke="#D4D5CF"
+                  strokeWidth="1"
+                  opacity="0.78"
                 />
 
+                {/* Subtle top-rim specular bevel */}
+                <path
+                  d="M124 114 C150 101 188 98 226 100 C256 102 282 103 310 103 C338 103 364 102 394 100 C432 98 470 101 496 114"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  opacity="0.85"
+                />
+
+                {/* D-Pad well + cross */}
+                <circle cx="160" cy="170" r="39" fill="#F1F1ED" stroke="#E0E1DC" strokeWidth="1" />
                 <g {...hotspotProps('Dpad', 'D-Pad')}>
                   <path
                     className="btn-shape"
-                    d="M142 132 H166 V154 H188 V178 H166 V200 H142 V178 H120 V154 H142 Z"
+                    d="M148 136 H172 V158 H194 V182 H172 V204 H148 V182 H126 V158 H148 Z"
                     fill="#ECECE8"
                     stroke="#B6B8B2"
                     strokeWidth="1.5"
                     strokeLinejoin="round"
                   />
-                  <text className="btn-label btn-label--sm" x="154" y="166">
+                  <text className="btn-label btn-label--sm" x="160" y="170">
                     DPAD
                   </text>
                 </g>
 
+                {/* Left & Right Analog Sticks */}
                 <g {...hotspotProps('LeftStick', 'Left Stick')}>
                   <circle
-                    cx="222"
-                    cy="212"
+                    cx="232"
+                    cy="214"
                     r="34"
-                    fill="#E3E3DE"
+                    fill="#E5E6E1"
                     stroke="#F45100"
                     strokeWidth="2"
-                    strokeOpacity="0.55"
+                    strokeOpacity="0.6"
                   />
                   <circle
                     className="btn-shape"
-                    cx="222"
-                    cy="212"
+                    cx="232"
+                    cy="214"
                     r="24"
                     fill="#FFFFFF"
                     stroke="#9EA1A8"
                     strokeWidth="1.5"
                   />
-                  <text className="btn-label" x="222" y="212">
+                  <text className="btn-label" x="232" y="214">
                     LS
                   </text>
                 </g>
 
                 <g {...hotspotProps('RightStick', 'Right Stick')}>
                   <circle
-                    cx="378"
-                    cy="212"
+                    cx="388"
+                    cy="214"
                     r="34"
-                    fill="#E3E3DE"
+                    fill="#E5E6E1"
                     stroke="#F45100"
                     strokeWidth="2"
-                    strokeOpacity="0.55"
+                    strokeOpacity="0.6"
                   />
                   <circle
                     className="btn-shape"
-                    cx="378"
-                    cy="212"
+                    cx="388"
+                    cy="214"
                     r="24"
                     fill="#FFFFFF"
                     stroke="#9EA1A8"
                     strokeWidth="1.5"
                   />
-                  <text className="btn-label" x="378" y="212">
+                  <text className="btn-label" x="388" y="214">
                     RS
                   </text>
                 </g>
 
+                {/* Center Navigation & Bonus Buttons */}
                 <g {...hotspotProps('Back', 'Back / View / Options')}>
                   <rect
                     className="btn-shape"
-                    x="246"
-                    y="114"
+                    x="252"
+                    y="120"
                     width="36"
                     height="22"
                     rx="11"
@@ -525,7 +639,7 @@ export function InteractiveLab({
                     stroke="#B6B8B2"
                     strokeWidth="1.4"
                   />
-                  <text className="btn-label btn-label--sm" x="264" y="125">
+                  <text className="btn-label btn-label--sm" x="270" y="131">
                     ···
                   </text>
                 </g>
@@ -533,8 +647,8 @@ export function InteractiveLab({
                 <g {...hotspotProps('Start', 'Start / Menu')}>
                   <rect
                     className="btn-shape"
-                    x="318"
-                    y="114"
+                    x="332"
+                    y="120"
                     width="36"
                     height="22"
                     rx="11"
@@ -542,7 +656,7 @@ export function InteractiveLab({
                     stroke="#B6B8B2"
                     strokeWidth="1.4"
                   />
-                  <text className="btn-label btn-label--sm" x="336" y="125">
+                  <text className="btn-label btn-label--sm" x="350" y="131">
                     ≡
                   </text>
                 </g>
@@ -550,14 +664,14 @@ export function InteractiveLab({
                 <g {...hotspotProps('Assistant', 'Assistant Bonus Button')}>
                   <circle
                     className="btn-shape"
-                    cx="272"
-                    cy="156"
+                    cx="282"
+                    cy="160"
                     r="14"
                     fill="#FFF2EB"
                     stroke="#F45100"
                     strokeWidth="1.5"
                   />
-                  <text className="btn-label btn-label--sm" x="272" y="156">
+                  <text className="btn-label btn-label--sm" x="282" y="160">
                     AST
                   </text>
                 </g>
@@ -565,14 +679,14 @@ export function InteractiveLab({
                 <g {...hotspotProps('Capture', 'Capture Bonus Button')}>
                   <circle
                     className="btn-shape"
-                    cx="328"
-                    cy="156"
+                    cx="338"
+                    cy="160"
                     r="14"
                     fill="#FFF2EB"
                     stroke="#F45100"
                     strokeWidth="1.5"
                   />
-                  <text className="btn-label btn-label--sm" x="328" y="156">
+                  <text className="btn-label btn-label--sm" x="338" y="160">
                     CAP
                   </text>
                 </g>
@@ -580,29 +694,30 @@ export function InteractiveLab({
                 <g {...hotspotProps('Guide', 'Guide / Home Button')}>
                   <circle
                     className="btn-shape"
-                    cx="300"
-                    cy="188"
+                    cx="310"
+                    cy="195"
                     r="16"
                     fill="#ECECE8"
                     stroke="#9EA1A8"
                     strokeWidth="1.5"
                   />
-                  <text className="btn-label btn-label--sm" x="300" y="188">
+                  <text className="btn-label btn-label--sm" x="310" y="195">
                     HOME
                   </text>
                 </g>
 
+                {/* Face Button Cluster (Y / X / B / A) */}
                 <g {...hotspotProps('North', 'Y / Triangle Button')}>
                   <circle
                     className="btn-shape"
-                    cx="446"
-                    cy="126"
+                    cx="460"
+                    cy="132"
                     r="18"
                     fill="#FFFFFF"
                     stroke="#B6B8B2"
                     strokeWidth="1.5"
                   />
-                  <text className="btn-label" x="446" y="126">
+                  <text className="btn-label" x="460" y="132">
                     Y
                   </text>
                 </g>
@@ -610,14 +725,14 @@ export function InteractiveLab({
                 <g {...hotspotProps('West', 'X / Square Button')}>
                   <circle
                     className="btn-shape"
-                    cx="408"
-                    cy="164"
+                    cx="422"
+                    cy="170"
                     r="18"
                     fill="#FFFFFF"
                     stroke="#B6B8B2"
                     strokeWidth="1.5"
                   />
-                  <text className="btn-label" x="408" y="164">
+                  <text className="btn-label" x="422" y="170">
                     X
                   </text>
                 </g>
@@ -625,14 +740,14 @@ export function InteractiveLab({
                 <g {...hotspotProps('East', 'B / Circle Button')}>
                   <circle
                     className="btn-shape"
-                    cx="484"
-                    cy="164"
+                    cx="498"
+                    cy="170"
                     r="18"
                     fill="#FFFFFF"
                     stroke="#B6B8B2"
                     strokeWidth="1.5"
                   />
-                  <text className="btn-label" x="484" y="164">
+                  <text className="btn-label" x="498" y="170">
                     B
                   </text>
                 </g>
@@ -640,32 +755,55 @@ export function InteractiveLab({
                 <g {...hotspotProps('South', 'A / Cross Button')}>
                   <circle
                     className="btn-shape"
-                    cx="446"
-                    cy="202"
+                    cx="460"
+                    cy="208"
                     r="18"
                     fill="#FFFFFF"
                     stroke="#B6B8B2"
                     strokeWidth="1.5"
                   />
-                  <text className="btn-label" x="446" y="202">
+                  <text className="btn-label" x="460" y="208">
                     A
+                  </text>
+                </g>
+
+                {/* Rear Grip Paddles — anchored cleanly to the rear of left & right grips via leader lines */}
+                <g className="ctrl-callout" aria-hidden="true">
+                  <path
+                    d="M158 302 H214"
+                    fill="none"
+                    stroke="#C5C7C0"
+                    strokeWidth="1.2"
+                    strokeDasharray="3 2"
+                  />
+                  <circle cx="158" cy="302" r="2.5" fill="#B2B5AE" />
+                  <path
+                    d="M462 302 H406"
+                    fill="none"
+                    stroke="#C5C7C0"
+                    strokeWidth="1.2"
+                    strokeDasharray="3 2"
+                  />
+                  <circle cx="462" cy="302" r="2.5" fill="#B2B5AE" />
+                  <text className="ctrl-callout-text" x="310" y="335" textAnchor="middle">
+                    REAR GRIP PADDLES
                   </text>
                 </g>
 
                 <g {...hotspotProps('Paddle1', 'Rear Grip Paddle 1')}>
                   <rect
                     className="btn-shape"
-                    x="210"
-                    y="274"
-                    width="76"
-                    height="24"
-                    rx="7"
+                    x="216"
+                    y="289"
+                    width="82"
+                    height="26"
+                    rx="8"
                     fill="#F4F4F1"
-                    stroke="#C8C9C3"
+                    stroke="#C2C4BD"
                     strokeWidth="1.4"
                     strokeDasharray="4 2"
                   />
-                  <text className="btn-label btn-label--sm" x="248" y="286">
+                  <text className="btn-label btn-label--sm" x="257" y="302">
                     PADDLE 1
                   </text>
                 </g>
@@ -673,17 +811,17 @@ export function InteractiveLab({
                 <g {...hotspotProps('Paddle2', 'Rear Grip Paddle 2')}>
                   <rect
                     className="btn-shape"
-                    x="314"
-                    y="274"
-                    width="76"
-                    height="24"
-                    rx="7"
+                    x="322"
+                    y="289"
+                    width="82"
+                    height="26"
+                    rx="8"
                     fill="#F4F4F1"
-                    stroke="#C8C9C3"
+                    stroke="#C2C4BD"
                     strokeWidth="1.4"
                     strokeDasharray="4 2"
                   />
-                  <text className="btn-label btn-label--sm" x="352" y="286">
+                  <text className="btn-label btn-label--sm" x="363" y="302">
                     PADDLE 2
                   </text>
                 </g>
