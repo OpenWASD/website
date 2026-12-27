@@ -1,6 +1,6 @@
 export function OutputsSection() {
   return (
-    <section className="section" id="outputs">
+    <section className="section section--subtle" id="outputs">
       <div className="container">
         <div className="section-header">
           <span className="eyebrow">Virtual Output Modes</span>

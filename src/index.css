@@ -562,128 +562,6 @@ kbd {
 }
 
 /* ==========================================================================
-   Supported Controllers Band
-   ========================================================================== */
-
-.controller-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.controller-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 8px;
-  padding: 20px;
-  background-color: var(--bg-page);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xs);
-  transition: transform var(--transition), border-color var(--transition),
-    box-shadow var(--transition), background-color var(--transition);
-}
-
-.controller-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-sm);
-}
-
-.controller-card.is-active {
-  border-color: var(--ink-primary);
-  box-shadow: var(--shadow-md);
-}
-
-.controller-card-top {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.controller-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  background: var(--bg-subtle);
-  padding: 3px 8px;
-  border-radius: 5px;
-}
-
-.controller-card.is-active .controller-tag {
-  background: var(--orange-tint);
-  color: var(--orange);
-}
-
-.controller-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--border-medium);
-  transition: background-color var(--transition);
-}
-
-.controller-card.is-active .controller-dot {
-  background: var(--orange);
-}
-
-.controller-name {
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink-primary);
-  margin: 0;
-}
-
-.controller-sub {
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-  line-height: 1.45;
-  margin: 0;
-}
-
-.controller-detail-bar {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr;
-  gap: 20px;
-  padding: 22px 26px;
-  background-color: var(--bg-page);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  align-items: center;
-}
-
-.detail-col-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-  margin-bottom: 4px;
-}
-
-.detail-col-value {
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.detail-col-value--mono {
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  color: var(--orange);
-}
-
-/* ==========================================================================
    Virtual Outputs (4 Ways to Play)
    ========================================================================== */
 
@@ -694,7 +572,7 @@ kbd {
 }
 
 .output-card {
-  background: var(--bg-subtle);
+  background: var(--bg-page);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   padding: 28px 24px;
@@ -759,234 +637,6 @@ kbd {
   padding-top: 12px;
   border-top: 1px solid var(--border-light);
   overflow-wrap: anywhere;
-}
-
-/* ==========================================================================
-   Power Features 6-Card Grid
-   ========================================================================== */
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.feature-card {
-  background: var(--bg-page);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 28px 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: var(--shadow-xs);
-  transition: transform var(--transition), border-color var(--transition),
-    box-shadow var(--transition);
-}
-
-.feature-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-medium);
-  box-shadow: var(--shadow-md);
-}
-
-.feature-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--orange);
-  letter-spacing: 0.08em;
-}
-
-.feature-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin: 0;
-  color: var(--ink-primary);
-}
-
-.feature-card p {
-  font-size: 0.93rem;
-  line-height: 1.62;
-  color: var(--ink-secondary);
-  margin: 0;
-}
-
-.feature-detail-list {
-  list-style: none;
-  margin: 6px 0 0;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--border-light);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.feature-detail-list li {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-secondary);
-  background: var(--bg-subtle);
-  padding: 4px 8px;
-  border-radius: 5px;
-}
-
-/* ==========================================================================
-   Built-in Presets Gallery + JSON Viewer
-   ========================================================================== */
-
-.presets-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 28px;
-  align-items: start;
-}
-
-.preset-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.preset-item {
-  width: 100%;
-  text-align: left;
-  padding: 20px 22px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-light);
-  background: var(--bg-page);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  transition: all var(--transition);
-}
-
-.preset-item:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-xs);
-}
-
-.preset-item.is-active {
-  border-color: var(--orange);
-  background: #ffffff;
-  box-shadow: var(--shadow-md);
-}
-
-.preset-item-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.preset-item-title {
-  font-family: var(--font-display);
-  font-size: 1.04rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.preset-item-target {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 5px;
-  background: var(--bg-subtle);
-  color: var(--ink-secondary);
-}
-
-.preset-item.is-active .preset-item-target {
-  background: var(--orange-tint);
-  color: var(--orange);
-}
-
-.preset-item-desc {
-  font-size: 0.88rem;
-  color: var(--ink-secondary);
-  line-height: 1.5;
-  margin: 0;
-}
-
-.preset-inspector-card {
-  background: var(--bg-page);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-}
-
-.preset-inspector-head {
-  padding: 22px 24px;
-  background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-light);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.preset-inspector-head h3 {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 0 0 3px;
-}
-
-.preset-inspector-head span {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-muted);
-}
-
-.preset-inspector-body {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.preset-binding-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.binding-chip {
-  padding: 11px 13px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-xs);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.binding-chip-in {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-}
-
-.binding-chip-out {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.json-preview {
-  background: var(--surface-dark);
-  color: #e6e8ee;
-  border-radius: var(--radius-sm);
-  padding: 16px 18px;
-  font-size: 12px;
-  line-height: 1.55;
-  overflow-x: auto;
-  margin: 0;
-  max-height: 270px;
 }
 
 /* ==========================================================================
@@ -1672,24 +1322,16 @@ kbd {
     gap: 40px;
   }
 
-  .controller-grid,
   .output-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .controller-detail-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
-  .presets-layout,
   .platform-panel.is-active,
   .download-os-grid {
     grid-template-columns: 1fr;
   }
 
-  .feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   .arch-nodes {
     grid-template-columns: 1fr;
@@ -1736,11 +1378,7 @@ kbd {
     border-bottom: none;
   }
 
-  .controller-grid,
-  .output-grid,
-  .feature-grid,
-  .controller-detail-bar,
-  .preset-binding-grid {
+  .output-grid {
     grid-template-columns: 1fr;
   }
 
