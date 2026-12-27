@@ -107,7 +107,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
     <>
       <section className="section about-hero" id="about-top">
         <div className="container about-hero-inner">
-          <span className="eyebrow">About OpenWASD</span>
           <h1 className="about-hero-title">
             Effortless Controller
             <br />
