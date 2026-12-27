@@ -1,12 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ComparisonFaqCta } from './components/ComparisonFaqCta';
-import { ControllersBand } from './components/ControllersBand';
-import { FeaturesSection } from './components/FeaturesSection';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { OutputsSection } from './components/OutputsSection';
 import { PlatformsSection } from './components/PlatformsSection';
-import { PresetsSection } from './components/PresetsSection';
 import { useLatestRelease } from './data/releases';
 
 export function App() {
@@ -60,10 +57,7 @@ export function App() {
       <Header versionTag={release.tagName} />
       <main id="top">
         <Hero />
-        <ControllersBand />
         <OutputsSection />
-        <FeaturesSection />
-        <PresetsSection onCopy={handleCopy} />
         <PlatformsSection onCopy={handleCopy} release={release} />
         <ComparisonFaqCta release={release} />
       </main>

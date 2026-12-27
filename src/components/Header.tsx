@@ -1,11 +1,10 @@
 import { useState } from 'react';
 
 const NAV_ITEMS = [
-  { href: '#controllers', label: 'Controllers' },
   { href: '#outputs', label: 'Outputs' },
-  { href: '#features', label: 'Features' },
-  { href: '#presets', label: 'Presets' },
   { href: '#platforms', label: 'Platforms' },
+  { href: '#open-source', label: 'Open Source' },
+  { href: '#faq', label: 'FAQ' },
 ] as const;
 
 interface HeaderProps {
@@ -96,11 +95,6 @@ export function Header({ versionTag }: HeaderProps) {
               </a>
             </li>
           ))}
-          <li>
-            <a href="#faq" onClick={() => setMobileOpen(false)}>
-              FAQ
-            </a>
-          </li>
         </ul>
         <div className="mobile-nav-actions">
           <a href="#platforms" className="btn btn--primary" onClick={() => setMobileOpen(false)}>
