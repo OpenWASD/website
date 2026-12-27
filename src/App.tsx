@@ -4,18 +4,13 @@ import { ControllersBand } from './components/ControllersBand';
 import { FeaturesSection } from './components/FeaturesSection';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { InteractiveLab, type LabTabId } from './components/InteractiveLab';
 import { OutputsSection } from './components/OutputsSection';
 import { PlatformsSection } from './components/PlatformsSection';
 import { PresetsSection } from './components/PresetsSection';
-import type { ControlId, ShiftLayerIndex } from './data/openwasdData';
 import { useLatestRelease } from './data/releases';
 
 export function App() {
   const release = useLatestRelease();
-  const [labTab, setLabTab] = useState<LabTabId>('mapper');
-  const [activeLayer, setActiveLayer] = useState<ShiftLayerIndex>(0);
-  const [selectedControl, setSelectedControl] = useState<ControlId>('Assistant');
 
   const [toastMessage, setToastMessage] = useState<string>('');
   const [toastVisible, setToastVisible] = useState<boolean>(false);
@@ -60,33 +55,13 @@ export function App() {
     [showToast],
   );
 
-  const handleJumpToLab = useCallback((target: ControlId) => {
-    if (target === 'RightStick') {
-      setLabTab('curves');
-    } else {
-      setLabTab('mapper');
-      setActiveLayer(0);
-      setSelectedControl(target);
-    }
-    const labEl = document.getElementById('lab');
-    labEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
-
   return (
     <>
       <Header versionTag={release.tagName} />
       <main id="top">
-        <Hero onJumpToLab={handleJumpToLab} />
+        <Hero />
         <ControllersBand />
         <OutputsSection />
-        <InteractiveLab
-          activeTab={labTab}
-          onTabChange={setLabTab}
-          activeLayer={activeLayer}
-          onLayerChange={setActiveLayer}
-          selectedControl={selectedControl}
-          onSelectControl={setSelectedControl}
-        />
         <FeaturesSection />
         <PresetsSection onCopy={handleCopy} />
         <PlatformsSection onCopy={handleCopy} release={release} />

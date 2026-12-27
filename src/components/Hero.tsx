@@ -1,11 +1,8 @@
 import heroControllerImg from '../assets/hero-controller.jpg';
-import type { ControlId } from '../data/openwasdData';
 
-interface HeroProps {
-  onJumpToLab: (target: ControlId) => void;
-}
+const FREE_COOKIES_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
 
-export function Hero({ onJumpToLab }: HeroProps) {
+export function Hero() {
   return (
     <section className="hero">
       <div className="container hero-grid">
@@ -46,8 +43,14 @@ export function Hero({ onJumpToLab }: HeroProps) {
               </svg>
               Download &amp; Setup Guide
             </a>
-            <a href="#lab" className="btn btn--secondary" id="hero-cta-lab">
-              Try Interactive Lab
+            <a
+              href={FREE_COOKIES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--secondary"
+              id="hero-cta-cookies"
+            >
+              Free Cookies
             </a>
           </div>
 
@@ -80,39 +83,24 @@ export function Hero({ onJumpToLab }: HeroProps) {
               height={768}
             />
             <div className="hero-callout-bar" aria-label="Sample hybrid remapping shortcuts">
-              <button
-                type="button"
-                className="hero-callout"
-                id="hero-callout-capture"
-                onClick={() => onJumpToLab('Capture')}
-              >
+              <div className="hero-callout" id="hero-callout-capture">
                 <span className="hero-callout-in">Stadia Capture</span>
                 <span className="hero-callout-out">
                   <span>→</span> Screenshot (F12)
                 </span>
-              </button>
-              <button
-                type="button"
-                className="hero-callout"
-                id="hero-callout-assistant"
-                onClick={() => onJumpToLab('Assistant')}
-              >
+              </div>
+              <div className="hero-callout" id="hero-callout-assistant">
                 <span className="hero-callout-in">Hold Assistant</span>
                 <span className="hero-callout-out">
                   <span>→</span> Shift 1 Desktop
                 </span>
-              </button>
-              <button
-                type="button"
-                className="hero-callout"
-                id="hero-callout-curve"
-                onClick={() => onJumpToLab('RightStick')}
-              >
+              </div>
+              <div className="hero-callout" id="hero-callout-curve">
                 <span className="hero-callout-in">Right Stick</span>
                 <span className="hero-callout-out">
                   <span>→</span> Precision Curve
                 </span>
-              </button>
+              </div>
             </div>
           </div>
         </div>
