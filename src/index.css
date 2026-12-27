@@ -342,6 +342,12 @@ kbd {
   background-color: var(--bg-subtle);
 }
 
+.nav-links a.is-active {
+  color: var(--orange);
+  background-color: var(--orange-tint);
+  font-weight: 600;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -1313,6 +1319,123 @@ kbd {
 }
 
 /* ==========================================================================
+   About Page
+   ========================================================================== */
+
+.about-hero {
+  padding-top: 84px;
+  padding-bottom: 76px;
+  background: radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      rgba(244, 81, 0, 0.06),
+      transparent 70%
+    ),
+    var(--bg-page);
+}
+
+.about-hero-inner {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink-primary);
+  margin: 0 0 26px;
+}
+
+.about-hero-lead {
+  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.about-hero-lead strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.about-steps-header {
+  margin-bottom: 48px;
+}
+
+.about-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.about-step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 36px 24px 34px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition), border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.about-step-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
+}
+
+.about-step-num {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--orange);
+}
+
+.about-step-title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin: 4px 0 0;
+}
+
+.about-step-icon {
+  width: 64px;
+  height: 64px;
+  margin-top: 6px;
+  border-radius: 16px;
+  background: var(--orange-tint);
+  border: 1px solid rgba(244, 81, 0, 0.16);
+  color: var(--orange);
+  display: grid;
+  place-items: center;
+}
+
+.about-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+  text-align: center;
+  max-width: 760px;
+  margin: 56px auto 0;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
@@ -1322,16 +1445,15 @@ kbd {
     gap: 40px;
   }
 
-  .output-grid {
+  .output-grid,
+  .about-steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 
   .platform-panel.is-active,
   .download-os-grid {
     grid-template-columns: 1fr;
   }
-
 
   .arch-nodes {
     grid-template-columns: 1fr;
@@ -1361,6 +1483,11 @@ kbd {
     padding-bottom: 56px;
   }
 
+  .about-hero {
+    padding-top: 56px;
+    padding-bottom: 52px;
+  }
+
   .hero-specs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1378,7 +1505,8 @@ kbd {
     border-bottom: none;
   }
 
-  .output-grid {
+  .output-grid,
+  .about-steps-grid {
     grid-template-columns: 1fr;
   }
 
