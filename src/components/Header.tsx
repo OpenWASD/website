@@ -9,7 +9,11 @@ const NAV_ITEMS = [
   { href: '#platforms', label: 'Platforms' },
 ] as const;
 
-export function Header() {
+interface HeaderProps {
+  versionTag: string;
+}
+
+export function Header({ versionTag }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -38,7 +42,7 @@ export function Header() {
             </svg>
           </span>
           <span>OpenWASD</span>
-          <span className="brand-version">v0.1.0</span>
+          <span className="brand-version">{versionTag}</span>
         </a>
 
         <nav aria-label="Primary Navigation">

@@ -9,8 +9,10 @@ import { OutputsSection } from './components/OutputsSection';
 import { PlatformsSection } from './components/PlatformsSection';
 import { PresetsSection } from './components/PresetsSection';
 import type { ControlId, ShiftLayerIndex } from './data/openwasdData';
+import { useLatestRelease } from './data/releases';
 
 export function App() {
+  const release = useLatestRelease();
   const [labTab, setLabTab] = useState<LabTabId>('mapper');
   const [activeLayer, setActiveLayer] = useState<ShiftLayerIndex>(0);
   const [selectedControl, setSelectedControl] = useState<ControlId>('Assistant');
@@ -72,7 +74,7 @@ export function App() {
 
   return (
     <>
-      <Header />
+      <Header versionTag={release.tagName} />
       <main id="top">
         <Hero onJumpToLab={handleJumpToLab} />
         <ControllersBand />
@@ -87,8 +89,8 @@ export function App() {
         />
         <FeaturesSection />
         <PresetsSection onCopy={handleCopy} />
-        <PlatformsSection onCopy={handleCopy} />
-        <ComparisonFaqCta />
+        <PlatformsSection onCopy={handleCopy} release={release} />
+        <ComparisonFaqCta release={release} />
       </main>
       <div
         className={`copy-toast${toastVisible ? ' is-visible' : ''}`}
