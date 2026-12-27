@@ -3,7 +3,6 @@ import { useState } from 'react';
 const NAV_ITEMS = [
   { href: '#controllers', label: 'Controllers' },
   { href: '#outputs', label: 'Outputs' },
-  { href: '#lab', label: 'Interactive Lab' },
   { href: '#features', label: 'Features' },
   { href: '#presets', label: 'Presets' },
   { href: '#platforms', label: 'Platforms' },

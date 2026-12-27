@@ -20,8 +20,8 @@ website/
 │   ├── main.tsx              # React entrypoint
 │   ├── index.css             # Global design tokens & styles
 │   ├── assets/               # Hero & showcase imagery
-│   ├── components/           # Header, Hero, ControllersBand, InteractiveLab, Features, Outputs, Platforms, Presets, FAQ/CTA
-│   └── data/                 # Controller presets, response curves, and site content data
+│   ├── components/           # Header, Hero, ControllersBand, Features, Outputs, Platforms, Presets, FAQ/CTA
+│   └── data/                 # Controller presets, release downloads, and site content data
 ├── index.html                # Document shell & SEO metadata
 ├── vite.config.ts            # Vite bundler config
 └── wrangler.jsonc            # Cloudflare Workers Static Assets config (`./dist`)
