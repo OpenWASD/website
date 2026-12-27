@@ -20,7 +20,7 @@ website/
 │   ├── main.tsx              # React entrypoint
 │   ├── index.css             # Global design tokens & styles
 │   ├── assets/               # Hero & showcase imagery
-│   ├── components/           # Header, Hero, Outputs, Platforms, FAQ/CTA
+│   ├── components/           # Header, Hero, AboutPage, OpenSourceComparison, Outputs, Platforms, FaqDownloadSection, SiteFooter
 │   └── data/                 # Platform setup guides, release downloads, and FAQ data
 ├── index.html                # Document shell & SEO metadata
 ├── vite.config.ts            # Vite bundler config

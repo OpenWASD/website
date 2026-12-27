@@ -1,23 +1,55 @@
-import { useState } from 'react';
+import { type MouseEvent, useState } from 'react';
 
-const NAV_ITEMS = [
-  { href: '#outputs', label: 'Outputs' },
-  { href: '#platforms', label: 'Platforms' },
-  { href: '#open-source', label: 'Open Source' },
-  { href: '#faq', label: 'FAQ' },
-] as const;
+export type PageRoute = 'home' | 'about';
+
+interface NavItem {
+  label: string;
+  href: string;
+  page: PageRoute;
+  hash?: string;
+}
+
+const NAV_ITEMS: readonly NavItem[] = [
+  { label: 'About', href: '/about', page: 'about' },
+  { label: 'Outputs', href: '/#outputs', page: 'home', hash: '#outputs' },
+  { label: 'Platforms', href: '/#platforms', page: 'home', hash: '#platforms' },
+  { label: 'FAQ', href: '/#faq', page: 'home', hash: '#faq' },
+];
 
 interface HeaderProps {
   versionTag: string;
+  activePage: PageRoute;
+  onNavigate: (target: PageRoute, hash?: string) => void;
 }
 
-export function Header({ versionTag }: HeaderProps) {
+function isModifiedClick(e: MouseEvent<HTMLAnchorElement>): boolean {
+  return e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
+}
+
+export function Header({ versionTag, activePage, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleLinkClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    target: PageRoute,
+    hash?: string,
+  ) => {
+    if (isModifiedClick(e)) return;
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(target, hash);
+  };
 
   return (
     <header className="site-header" id="site-header">
       <div className="container header-inner">
-        <a href="#top" className="brand" id="nav-brand" aria-label="OpenWASD Home">
+        <a
+          href="/"
+          className="brand"
+          id="nav-brand"
+          aria-label="OpenWASD Home"
+          onClick={(e) => handleLinkClick(e, 'home')}
+        >
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <rect
@@ -45,11 +77,21 @@ export function Header({ versionTag }: HeaderProps) {
 
         <nav aria-label="Primary Navigation">
           <ul className="nav-links">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isCurrentPage = item.page === 'about' && activePage === 'about';
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className={isCurrentPage ? 'is-active' : undefined}
+                    aria-current={isCurrentPage ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, item.page, item.hash)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -66,7 +108,12 @@ export function Header({ versionTag }: HeaderProps) {
             </svg>
             GitHub
           </a>
-          <a href="#platforms" className="btn btn--primary btn--sm" id="header-download-btn">
+          <a
+            href="/#platforms"
+            className="btn btn--primary btn--sm"
+            id="header-download-btn"
+            onClick={(e) => handleLinkClick(e, 'home', '#platforms')}
+          >
             Get OpenWASD
           </a>
         </div>
@@ -88,16 +135,28 @@ export function Header({ versionTag }: HeaderProps) {
 
       <div className={`mobile-nav${mobileOpen ? ' is-open' : ''}`} id="mobile-nav">
         <ul>
-          {NAV_ITEMS.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} onClick={() => setMobileOpen(false)}>
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isCurrentPage = item.page === 'about' && activePage === 'about';
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className={isCurrentPage ? 'is-active' : undefined}
+                  aria-current={isCurrentPage ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, item.page, item.hash)}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
         <div className="mobile-nav-actions">
-          <a href="#platforms" className="btn btn--primary" onClick={() => setMobileOpen(false)}>
+          <a
+            href="/#platforms"
+            className="btn btn--primary"
+            onClick={(e) => handleLinkClick(e, 'home', '#platforms')}
+          >
             Get OpenWASD Free
           </a>
           <a
