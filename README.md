@@ -16,13 +16,15 @@ website/
 │   ├── _headers              # Security & caching response headers
 │   └── favicon.svg           # Site favicon
 ├── src/
-│   ├── App.tsx               # Page layout & section composition
+│   ├── App.tsx               # Page router & shared toast state
 │   ├── main.tsx              # React entrypoint
 │   ├── index.css             # Global design tokens & styles
+│   ├── data.ts               # Platform setup guides, release downloads, and FAQ data
 │   ├── assets/               # Hero & showcase imagery
-│   ├── components/           # Header, Hero, AboutPage, OpenSourceComparison, Outputs, Platforms, FaqDownloadSection, SiteFooter
-│   └── data/                 # Platform setup guides, release downloads, and FAQ data
+│   ├── components/           # Layout (Header & SiteFooter)
+│   └── pages/                # HomePage & AboutPage
 ├── index.html                # Document shell & SEO metadata
+├── tsconfig.json             # TypeScript compiler config
 ├── vite.config.ts            # Vite bundler config
 └── wrangler.jsonc            # Cloudflare Workers Static Assets config (`./dist`)
 ```
