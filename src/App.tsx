@@ -1,12 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AboutPage } from './components/AboutPage';
-import { FaqDownloadSection } from './components/FaqDownloadSection';
-import { Header, type PageRoute } from './components/Header';
-import { Hero } from './components/Hero';
-import { OutputsSection } from './components/OutputsSection';
-import { PlatformsSection } from './components/PlatformsSection';
-import { SiteFooter } from './components/SiteFooter';
-import { useLatestRelease } from './data/releases';
+import { Header, SiteFooter, type PageRoute } from './components/Layout';
+import { useLatestRelease } from './data';
+import { AboutPage } from './pages/AboutPage';
+import { HomePage } from './pages/HomePage';
 
 function resolveRoute(pathname: string): PageRoute {
   const normalized = pathname.replace(/\/+$/, '').toLowerCase();
@@ -101,12 +97,7 @@ export function App() {
         {page === 'about' ? (
           <AboutPage onNavigate={handleNavigate} />
         ) : (
-          <>
-            <Hero />
-            <OutputsSection />
-            <PlatformsSection onCopy={handleCopy} release={release} />
-            <FaqDownloadSection release={release} />
-          </>
+          <HomePage onCopy={handleCopy} release={release} />
         )}
       </main>
       <SiteFooter />
